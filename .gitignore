@@ -1,0 +1,28 @@
+# --- Virtual environments ---
+venv/
+.env/
+env/
+
+# --- IDE settings ---
+.idea/
+
+# --- Build outputs ---
+build/
+dist/
+
+# --- Ignore only faiss metadata inside build_sop_vector ---
+build_sop_vector/faiss_metadata/
+
+# --- Byte-compiled / cache files ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Logs and temp ---
+*.log
+*.tmp
+
+# --- OS files ---
+.DS_Store
+Thumbs.db

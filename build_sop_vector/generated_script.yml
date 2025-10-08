@@ -1,0 +1,84 @@
+```yaml
+---
+- name: High CPU Utilization Remediation - ESXi host 'esxi-node-01'
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    esxi_host: "esxi-node-01"
+    cpu_threshold: 90
+    # ServiceNow Integration (Placeholder - Replace with actual API details)
+    servicenow_api_endpoint: "https://your_servicenow_instance.service-now.com/api/now/table/incident"
+    servicenow_user: "your_servicenow_user"
+    servicenow_password: "your_servicenow_password"
+    # vCenter Information (Placeholder - Replace with actual details)
+    vcenter_hostname: "your_vcenter_hostname"
+    vcenter_user: "your_vcenter_user"
+    vcenter_password: "your_vcenter_password"
+
+  tasks:
+    - name: Check CPU Utilization on ESXi Host (Placeholder - Requires VMware modules)
+      local_action:
+        module: command
+        cmd: "echo 'Placeholder: Requires VMware modules to get CPU utilization for {{ esxi_host }}'"
+      register: cpu_check_result
+      #ignore_errors: true # Remove if you want playbook to fail on error
+
+    - name: Condition - Check if CPU usage is above threshold
+      set_fact:
+        cpu_above_threshold: "{{ cpu_check_result.stdout | default('') | int > cpu_threshold }}"
+      #when: cpu_check_result is defined and cpu_check_result.stdout is defined and cpu_check_result.stdout | int > cpu_threshold
+
+    - name: Log ServiceNow Ticket (Placeholder - Replace with actual API call)
+      uri:
+        url: "{{ servicenow_api_endpoint }}"
+        method: POST
+        body_format: json
+        headers:
+          Accept: "application/json"
+          Content-Type: "application/json"
+        body:
+          short_description: "High CPU Utilization on {{ esxi_host }}"
+          description: "CPU utilization on {{ esxi_host }} has exceeded {{ cpu_threshold }}%."
+          impact: "2"
+          urgency: "2"
+        status_code: [200, 201]
+        user: "{{ servicenow_user }}"
+        password: "{{ servicenow_password }}"
+      when: cpu_above_threshold | bool
+      register: servicenow_result
+      #ignore_errors: true # Remove if you want playbook to fail on error
+
+    - name: Debug ServiceNow Result (Placeholder)
+      debug:
+        msg: "ServiceNow ticket creation result: {{ servicenow_result }}"
+      when: cpu_above_threshold | bool
+
+    - name: Check Disk Usage on ESXi Host (Placeholder - Requires VMware modules)
+      local_action:
+        module: command
+        cmd: "echo 'Placeholder: Requires VMware modules to get disk usage for {{ esxi_host }}'"
+      register: disk_check_result
+      #ignore_errors: true # Remove if you want playbook to fail on error
+
+    - name: Condition - Check if Disk Usage is Full (Placeholder - Requires VMware modules)
+      set_fact:
+        disk_full: false # Replace with actual logic based on disk_check_result
+      #when: disk_check_result is defined and disk_check_result.stdout is defined and disk_check_result.stdout contains "Disk Full"
+
+    - name: Escalate Incident (Placeholder - Requires Call API or other Action)
+      debug:
+        msg: "Escalating Incident due to Disk Full on {{ esxi_host }}"
+      when: disk_full | bool
+
+    - name: Check Memory Usage on ESXi Host (Placeholder - Requires VMware modules)
+      local_action:
+        module: command
+        cmd: "echo 'Placeholder: Requires VMware modules to get memory usage for {{ esxi_host }}'"
+      register: memory_check_result
+      #ignore_errors: true # Remove if you want playbook to fail on error
+
+    - name: Debug Memory Check Result
+      debug:
+        msg: "Memory check result: {{ memory_check_result.stdout }}"
+```
